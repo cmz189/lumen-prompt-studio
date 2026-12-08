@@ -571,9 +571,7 @@
   });
   $('prodRead').onclick=function(){ if(!productInfo) return toast(prodFile?'图片尚未读好':'先选一张产品图'); var prev=stripTag($('charDetail').value,'【图片配色与构图】').trim(); $('charDetail').value=(prev?prev+'\n':'')+describeImage(productInfo); $('prodReadMsg').textContent='已写入颜色、亮度与构图，可以编译了。'; toast('已写入产品细节'); };
 
-  function openModule(name) { if (['gen','an','lab'].includes(name)) window.open('https://cmz189.github.io/h3-studio/#'+name,'_blank','noopener,noreferrer'); else window.scrollTo({top:0,behavior:'smooth'}); }
-  document.querySelectorAll('[data-view]').forEach(function(b){ b.onclick=function(){openModule(b.dataset.view);}; });
-  $('toGen').onclick=function(){ var text=$('out').value.trim(); if(!text) return toast('先编译提示词'); copy(text); openModule('gen'); };
+  $('toGen').onclick=function(){ var text=$('out').value.trim(); if(!text) return toast('先编译提示词'); window.lumenWorkspace.select('gen',text); };
   $('railTop').onclick=function(){ window.scrollTo({top:0,behavior:'smooth'}); };
   $('railMain').onclick=compileFlow; $('railCopy').onclick=function(){ $('copyOut').click(); };
   initPromptForm(); initSkills(); renderPromptHist(); renderStats(); renderSide(); v33Size();
