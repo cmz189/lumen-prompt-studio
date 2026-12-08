@@ -26,7 +26,9 @@
           const base=allowedOrigin(await (await get(route,{headers:{Accept:'application/vnd.github.raw+json'}})).text());
           const pong=await (await get(base+'/api/ping')).json(); if(pong.app!=='H3-Studio'||pong.embedded!==1) continue;
           origin=base; frame.src=base+'/login?embedded=1&view='+encodeURIComponent(active)+'#'+active; frame.hidden=false;
-          status.textContent='正在打开本页工作区…'; timeout=setTimeout(()=>{if(!stage)noConnection();},16000); return;
+          const viaServeo=new URL(base).hostname.endsWith('.serveousercontent.com');
+          status.textContent=viaServeo?'首次连接可能出现 Serveo 确认页。确认这是你的工作台后，在下方点 Continue to Site。':'正在打开本页工作区…';
+          timeout=setTimeout(()=>{if(stage)return; if(viaServeo){status.textContent='如果一直停在 Serveo 确认页，当前公网线路未能在内嵌页面保留确认状态。可重新连接；提示词工坊仍可使用。';retry.hidden=false;}else noConnection();},18000);return;
         }catch(_){ /* Try the owner's latest route if Pages has a stale copy. */ }
       }
       noConnection();
