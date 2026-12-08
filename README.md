@@ -1,2 +1,9 @@
-# lumen-prompt-studio
-Standalone Lumen Prompt Workbench for MiniMax H3, Kling and Seedance
+# 光幕 · 提示词工坊
+
+独立的浏览器提示词工坊。输入内容、选择技能后，可编译 MiniMax H3、可灵 Kling 和豆包 Seedance 三种格式。生成记录和技能偏好保存在当前浏览器；输入、台词和参考图片不会上传。
+
+公开访问：https://cmz189.github.io/lumen-prompt-studio/#prompt
+
+产品图配色、亮度、画幅检测和模板台词在本地运行，不调用 AI 模型。视频生成、AI 写台词、模型读图与对标拆解由原工作台提供，需要服务在线并登录。
+
+静态站点无需构建。用任意静态文件服务器提供本目录，或者将仓库根目录发布到 GitHub Pages 即可。

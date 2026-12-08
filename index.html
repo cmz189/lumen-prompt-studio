@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>光幕 LUMEN ATELIER · 提示词工坊</title>
+<meta name="description" content="填写创作想法、选择技能，在浏览器中编译 MiniMax H3、可灵和豆包视频提示词。" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23101822'/%3E%3Cpath d='M16 4l10 6v12l-10 6-10-6V10z' fill='none' stroke='%23e8c583' stroke-width='2'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css?v=48" />
+</head>
+<body>
+<div class="aurora"><i></i><i></i><i></i></div>
+<div class="grain"></div>
+<div class="spotlight" id="spotlight"></div>
+
+<!-- 左侧模块导航（宽屏才出现） -->
+<aside class="rail railL" id="railL">
+  <div class="railLine"></div>
+  <button class="railDot on" data-view="prompt"><span class="d"></span><em>提示词工坊</em><s>01</s></button>
+  <button class="railDot" data-view="gen"><span class="d"></span><em>视频生成</em><s>02</s></button>
+  <button class="railDot" data-view="an"><span class="d"></span><em>对标拆解</em><s>03</s></button>
+    <button class="railDot" data-view="lab"><span class="d"></span><em>拆解研究所</em><s>04</s></button>
+</aside>
+
+<!-- 右侧快捷动作（宽屏才出现） -->
+<aside class="rail railR">
+  <button class="railBtn" id="railTop"><span>↑</span><em>顶部</em></button>
+  <button class="railBtn" id="railMain"><span>✦</span><em id="railMainTxt">编译</em></button>
+  <button class="railBtn" id="railCopy"><span>⧉</span><em>复制</em></button>
+</aside>
+
+<div class="wrap">
+  <header class="top">
+    <div class="topbar">
+      <a class="logo" href="#prompt">
+        <span class="mark">
+          <svg viewBox="0 0 40 40" fill="none">
+            <defs><linearGradient id="lg" x1="0" y1="0" x2="40" y2="40">
+              <stop offset="0" stop-color="#8ee7f2" /><stop offset=".5" stop-color="#e8c583" /><stop offset="1" stop-color="#c58bf2" />
+            </linearGradient></defs>
+            <g stroke="url(#lg)" stroke-width="1.7" stroke-linejoin="round">
+              <path d="M20 5l11 6.5v13L20 31 9 24.5v-13z" />
+              <path d="M20 12l5.5 3.2v6.6L20 25l-5.5-3.2v-6.6z" opacity=".75" />
+            </g>
+            <circle cx="20" cy="18.6" r="2.1" fill="#e8c583" />
+          </svg>
+        </span>
+        <span class="logoTxt">
+          <strong>光幕 <em>LUMEN</em></strong>
+          <small>ATELIER · PROMPT GENERATE DECONSTRUCT</small>
+        </span>
+      </a>
+
+      <nav class="tabs" id="nav">
+        <button class="tab on" data-view="prompt"><span class="ico">✎</span>提示词工坊</button>
+        <button class="tab" data-view="gen" title="在新窗口打开需登录的工作台"><span class="ico">▶</span>视频生成 ↗</button>
+        <button class="tab" data-view="an" title="在新窗口打开需登录的工作台"><span class="ico">◈</span>对标拆解 ↗</button>
+        <button class="tab" data-view="lab" title="在新窗口打开需登录的工作台"><span class="ico">⬡</span>拆解研究所 ↗</button>
+      </nav>
+
+      <div class="updot">
+        <b><s class="ok"></s>浏览器本地编译</b>
+      </div>
+    </div>
+  </header>
+
+  <!-- ══════════ 视图一：提示词工坊 ══════════ -->
+  <section class="view on" id="view-prompt" style="--hue:196">
+    <div class="hero heroSplit">
+      <div class="heroCopy">
+        <div class="eyebrow"><span class="ln"></span>CINEMATIC PROMPT WORKBENCH<span class="ln"></span></div>
+        <div class="heroBadge"><i></i><b id="statSkillBadge">技能库已就绪</b></div>
+        <h2 class="heroTitle">把想法变成<br /><span class="grad">电影级视频提示词</span></h2>
+        <p class="heroSub">填想法 → 选场景与技能 → 编译三平台成品。技能库里的运镜、光影、场景、表演会逐条命中，输出全中文，可直接粘贴。</p>
+        <div class="heroBtns">
+          <button class="btn lg" id="heroGo">开始填写 →</button>
+          <button class="btn ghost lg" id="heroStatus">查看技能状态</button>
+        </div>
+        <div class="heroStats" id="heroStats"></div>
+      </div>
+
+      <div class="heroArtWrap">
+        <div class="board">
+          <svg viewBox="0 0 420 360" fill="none" class="boardSvg">
+            <defs>
+              <linearGradient id="bg1" x1="0" y1="0" x2="420" y2="360">
+                <stop offset="0" stop-color="#8ee7f2" /><stop offset=".55" stop-color="#e8c583" /><stop offset="1" stop-color="#c58bf2" />
+              </linearGradient>
+              <radialGradient id="bg2" cx=".5" cy=".4" r=".7">
+                <stop offset="0" stop-color="#e8c583" stop-opacity=".22" /><stop offset="1" stop-color="#e8c583" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <circle cx="230" cy="150" r="170" fill="url(#bg2)" />
+            <rect x="86" y="44" width="250" height="266" rx="22" stroke="url(#bg1)" stroke-width="1.4" stroke-dasharray="10 9" opacity=".55" />
+            <g class="boardClap">
+              <rect x="128" y="112" width="128" height="86" rx="9" stroke="url(#bg1)" stroke-width="1.8" />
+              <rect x="128" y="112" width="128" height="26" rx="9" fill="url(#bg1)" opacity=".16" />
+              <g stroke="url(#bg1)" stroke-width="3" opacity=".8">
+                <path d="M140 112l14-16M166 112l14-16M192 112l14-16M218 112l14-16" />
+              </g>
+              <circle cx="192" cy="172" r="17" stroke="url(#bg1)" stroke-width="1.6" />
+              <path d="M192 162v20M182 172h20" stroke="url(#bg1)" stroke-width="1.4" opacity=".7" />
+            </g>
+            <g class="boardSpark">
+              <path d="M330 96l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#e8c583" opacity=".9" />
+              <path d="M96 250l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#8ee7f2" opacity=".85" />
+            </g>
+            <path class="boardWave" d="M104 300c40-26 74 12 112-8s72-30 104-4" stroke="url(#bg1)" stroke-width="1.6" opacity=".6" />
+            <circle class="boardOrb" cx="330" cy="256" r="4" fill="#c58bf2" />
+            <circle class="boardOrb b2" cx="118" cy="150" r="3" fill="#8ee7f2" />
+            <!-- 光束 + 胶片齿孔 + 浮框，增加纵深 -->
+            <path class="beam" d="M296 24 L352 24 L246 214 L206 200 Z" fill="url(#bg1)" opacity=".12" />
+            <g class="sprocket" fill="url(#bg1)" opacity=".5">
+              <rect x="112" y="318" width="9" height="7" rx="2" /><rect x="130" y="318" width="9" height="7" rx="2" />
+              <rect x="148" y="318" width="9" height="7" rx="2" /><rect x="166" y="318" width="9" height="7" rx="2" />
+              <rect x="184" y="318" width="9" height="7" rx="2" /><rect x="202" y="318" width="9" height="7" rx="2" />
+              <rect x="220" y="318" width="9" height="7" rx="2" /><rect x="238" y="318" width="9" height="7" rx="2" />
+              <rect x="256" y="318" width="9" height="7" rx="2" /><rect x="274" y="318" width="9" height="7" rx="2" />
+              <rect x="292" y="318" width="9" height="7" rx="2" />
+            </g>
+            <g class="floatFrame" stroke="url(#bg1)" stroke-width="1.1" opacity=".55">
+              <rect x="334" y="176" width="58" height="40" rx="6" transform="rotate(-9 363 196)" />
+              <rect x="352" y="222" width="46" height="32" rx="5" transform="rotate(7 375 238)" opacity=".7" />
+            </g>
+          </svg>
+          <span class="callout c1">🎥 运镜决策</span>
+          <span class="callout c2">✨ 细节描写</span>
+          <span class="callout c3">🎭 表演 / 口型</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card wide" style="margin-bottom:22px">
+      <div class="histhead" style="margin:0 0 16px">
+        <h2 style="margin:0">技能市场 · 已装 <span id="skillCount">0</span> / <span id="skillTotal">0</span></h2>
+        <div class="row">
+          <button class="btn ghost sm" id="skillAll">全部安装</button>
+          <button class="btn ghost sm" id="skillNone">全部卸载</button>
+          <button class="btn ghost sm" id="skillToggle" aria-expanded="true">收起</button>
+        </div>
+      </div>
+      <div class="skillgrid" id="skillGrid"></div>
+      <div class="hint" style="margin-top:14px">装得越多，提示词越长越细；卸载会立刻变短。安装状态存在本机浏览器。</div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h2>需求采集</h2>
+        <div class="formCols">
+        <div class="formMain">
+
+        <label class="lbl">你的想法</label>
+        <textarea id="idea" rows="3" placeholder="例：透亮琉璃瓶的洗发水静置纯白洗漱台，暖金自然光斜洒，膏体泛柔光"></textarea>
+
+        <label class="lbl">内容类型</label>
+        <div class="chips" id="c-type"></div>
+
+        <label class="lbl">目标平台（可多选）</label>
+        <div class="chips" id="c-platform"></div>
+
+        <label class="lbl">H3 输出结构</label>
+        <div class="chips" id="c-h3zh"></div>
+
+        <div class="row" style="margin-top:18px;gap:20px">
+          <div style="flex:1;min-width:150px">
+            <label class="lbl" style="margin-top:0">时长</label>
+            <div class="chips" id="c-duration"></div>
+          </div>
+          <div style="flex:1;min-width:150px">
+            <label class="lbl" style="margin-top:0">画幅</label>
+            <div class="chips" id="c-ratio"></div>
+          </div>
+        </div>
+
+        <label class="lbl">视频对话</label>
+        <div class="chips" id="c-dialogue"></div>
+        <div id="linesWrap" style="display:none">
+          <label class="lbl" style="display:flex;align-items:center;justify-content:space-between">
+            台词（每行一句，按镜头顺序）
+            <span class="row" style="gap:10px">
+              <span class="hint" id="linesMsg"></span>
+              <button class="btn ghost sm" id="genLinesBtn" style="padding:5px 12px;font-size:12px">按镜头起草（本地模板）</button>
+            </span>
+          </label>
+          <textarea id="lines" rows="4" placeholder="每行一句。留空时用本地模板起草，可以自行改写。"></textarea>
+        </div>
+
+        <div id="prodWrap">
+          <label class="lbl">选择产品图（本地提取颜色、亮度与画幅）</label>
+          <div class="drops">
+            <div class="drop" id="prodDrop">点击或拖入产品图<br /><span class="hint">jpg / png / webp</span></div>
+            <input type="file" id="prodFile" accept="image/*" hidden />
+          </div>
+          <div class="thumbs" id="prodThumb"></div>
+          <div class="palette" id="prodPalette"></div>
+          <div class="row" style="margin-top:12px">
+            <button class="btn sm" id="prodRead">把配色与构图写进提示词</button>
+            <span class="hint" id="prodReadMsg">图片仅在浏览器处理；产品名称、材质与包装文字可手填。</span>
+          </div>
+        </div>
+
+        <label class="lbl">语言（可多选）</label>
+        <div class="chips" id="c-lang"></div>
+
+        <label class="lbl">出镜人群</label>
+        <div class="chips" id="c-cast"></div>
+
+        <label class="lbl">场景（可多选，≤2 更稳）</label>
+        <div class="chips" id="c-scene"></div>
+
+        <label class="lbl">视觉风格 / 镜头节奏</label>
+        <div class="chips" id="c-style"></div>
+        <div class="chips" id="c-cam" style="margin-top:8px"></div>
+
+        <label class="lbl">光影质感（可多选）</label>
+        <div class="chips" id="c-look"></div>
+
+        <label class="lbl">配乐</label>
+        <div class="chips" id="c-music"></div>
+
+        <label class="lbl">转场 / 剪辑感</label>
+        <div class="chips" id="c-transition"></div>
+
+        <label class="lbl">表演风格</label>
+        <div class="chips" id="c-perform"></div>
+
+        <label class="lbl">人物表情（可多选）</label>
+        <div class="chips" id="c-emotion"></div>
+
+        <label class="lbl">互动对象</label>
+        <div class="chips" id="c-partner"></div>
+
+        <label class="lbl">负向约束（前 7 条强制）</label>
+        <div class="chips" id="c-neg"></div>
+
+        <label class="lbl">产品 / 角色细节</label>
+        <textarea id="charDetail" rows="2" placeholder="例：500ml 透明琉璃瓶，白色泵头，竖排留白标签，冷水蓝配色"></textarea>
+
+        <label class="lbl">参考图（可选 · 作为首帧）</label>
+        <div class="drops">
+          <div class="drop" id="refDrop">点击或拖入参考图<br /><span class="hint">jpg / png / webp</span></div>
+          <input type="file" id="refFile" accept="image/*" hidden />
+        </div>
+        <div class="thumbs" id="refThumb"></div>
+      <div class="row" style="margin-top:24px">
+          <button class="btn lg" id="compile">编译三平台提示词</button>
+          <button class="btn ghost" id="demoPrompt">填入示例</button>
+        </div>
+        </div>
+
+        <aside class="fwSide">
+          <div class="sideHead">
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <defs><linearGradient id="sg2" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#f0d9a4"/><stop offset="1" stop-color="#9fe8f5"/>
+              </linearGradient></defs>
+              <rect x="10" y="14" width="26" height="26" rx="6" fill="none" stroke="url(#sg2)" stroke-width="1.6"/>
+              <rect x="17" y="21" width="12" height="12" rx="3" fill="none" stroke="url(#sg2)" stroke-width="1.2" opacity=".75"/>
+              <path d="M42 24h14M42 32h18M42 40h12" stroke="url(#sg2)" stroke-width="1.6" stroke-linecap="round" opacity=".9"/>
+              <circle cx="50" cy="50" r="5" fill="none" stroke="url(#sg2)" stroke-width="1.4" opacity=".8"/>
+            </svg>
+            <div>
+              <b>实时配置</b>
+              <span>选一项，这里立刻对应</span>
+            </div>
+          </div>
+
+          <div class="sideSec">
+            <h3>本次配置</h3>
+            <div id="sideCfg" class="sideCfg"><span class="hint">还没开始选</span></div>
+          </div>
+
+          <div class="sideSec">
+            <h3>命中技能</h3>
+            <div id="sideHits" class="sideHits"><span class="hint">编译后显示</span></div>
+          </div>
+
+          <div class="sideSec">
+            <h3>产品图</h3>
+            <div id="sideProd" class="sideProd"><span class="hint">还没选图</span></div>
+          </div>
+
+          <div class="sideSec">
+            <h3>快速补场景</h3>
+            <div id="sideScenes" class="sideHits">
+              <button class="hit" data-add="纯白洗漱台，镜前灯自上而下">洗漱台</button>
+              <button class="hit" data-add="暖木色梳妆台，侧窗自然光">梳妆台</button>
+              <button class="hit" data-add="湿黑岩板台面，水汽在光柱里可见">湿黑台面</button>
+              <button class="hit" data-add="哑光水泥墙前的产品特写，硬光投影">水泥墙</button>
+              <button class="hit" data-add="浅米色亚麻布面，柔和窗光">亚麻布面</button>
+              <button class="hit" data-add="深色胡桃木桌面，暖琥珀灯光">胡桃木桌</button>
+              <button class="hit" data-add="浴室镜面反射，冷调顶光">镜面浴室</button>
+              <button class="hit" data-add="影棚黑底无缝纸，单灯侧逆光">黑底影棚</button>
+            </div>
+          </div>
+
+          <div class="sideSec">
+            <h3>体量预估</h3>
+            <div id="sideSize" class="sideCfg">
+              <div class="r"><i>镜头数</i><b id="sideShotN">—</b></div>
+              <div class="r"><i>单镜字数</i><b>约 380–450</b></div>
+              <div class="r"><i>预计总字数</i><b id="sideCharN">—</b></div>
+            </div>
+          </div>
+
+          <div class="sideSec">
+            <h3>分镜时间线</h3>
+            <div id="shotPreview"><span class="hint">编译后显示</span></div>
+          </div>
+          <div class="sideSec">
+            <h3>写提示词的小抄</h3>
+            <div class="sideTips">
+              <p><b>一镜一事</b>每个镜头只干一件事，别让一个镜头又展示又讲解。</p>
+              <p><b>先定光</b>光位和光比没定，后面所有描述都会被模型自由发挥。</p>
+              <p><b>给比例</b>「占画面高度 42%」比「主体突出」有效十倍。</p>
+              <p><b>写时间</b>动作要带秒数：「0–1.7 秒起势」，模型才知道何时发生。</p>
+            </div>
+          </div>
+        </aside>
+
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>成品提示词</h2>
+        <div class="hits" id="skillHits"></div>
+        <div class="subtabs" id="outTabs"></div>
+        <textarea class="out" id="out" spellcheck="false" placeholder="点「编译三平台提示词」后，这里会出现可编辑、可复制的成品。"></textarea>
+        <div class="row" style="margin-top:14px">
+          <button class="btn sm" id="copyOut">复制</button>
+          <button class="btn ghost sm" id="toGen" title="复制当前结果，在新窗口打开视频生成工作台，然后粘贴。">复制并打开生成工作台 ↗</button>
+          <button class="btn ghost sm" id="clearOut">清空</button>
+          <span class="hint" id="outMeta"></span>
+        </div>
+        <div class="diag" id="diag"></div>
+      </div>
+    </div>
+
+    <div class="card wide" style="margin-top:22px">
+      <div class="histhead" style="margin:0 0 6px">
+        <h2 style="margin:0">生成历史</h2>
+        <div class="row" style="gap:8px">
+          <button class="btn ghost sm" id="phClear">清空全部</button>
+          <button class="btn ghost sm" id="phToggle" aria-expanded="true">收起</button>
+        </div>
+      </div>
+      <div class="histlist" id="promptHist"></div>
+    </div>
+  </section>
+
+  <footer>
+    光幕 LUMEN ATELIER · 提示词工坊<br />
+    提示词在浏览器内编译，历史只保存在当前浏览器。AI 写台词、模型读图、视频生成与拆解需要<a href="https://cmz189.github.io/h3-studio/#prompt" target="_blank" rel="noopener noreferrer">登录原工作台 ↗</a>。
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="skills.js?v=48"></script>
+<script src="engine.js?v=48"></script>
+<script src="app.js?v=49"></script>
+</body>
+</html>
